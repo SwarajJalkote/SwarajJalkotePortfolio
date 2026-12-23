@@ -1,0 +1,60 @@
+#nav {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 24);
+  padding: 0 calc(var(--u) * 32);
+  background: var(--cream);
+  border-bottom: var(--border) solid var(--ink);
+  box-shadow: 0 var(--shadow) 0 var(--wood-dark);
+}
+
+.nav__tabs,
+.nav__audio {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 16);
+}
+
+.nav__tabs {
+  flex: 1;
+}
+
+.tag {
+  display: inline-block;
+  padding: calc(var(--u) * 8) calc(var(--u) * 20);
+  background: var(--tan);
+  color: var(--wood-dark);
+  border: var(--border) solid var(--ink);
+  box-shadow: calc(var(--u) * 4) calc(var(--u) * 4) 0 var(--ink);
+  font-size: var(--text-s);
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+a.tag:hover,
+button.tag:hover {
+  background: var(--wood-light);
+  color: var(--cream);
+  transform: translateY(calc(var(--u) * -2));
+}
+
+.tag[aria-current='page'] {
+  background: var(--cream-light);
+  box-shadow: 0 calc(var(--u) * 8) 0 var(--wood);
+}
+
+.tag--button {
+  background: var(--wood);
+  color: var(--cream);
+  min-width: calc(var(--u) * 112);
+}

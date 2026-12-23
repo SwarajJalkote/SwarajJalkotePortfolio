@@ -1,0 +1,191 @@
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 16);
+}
+
+.timeline__controls {
+  display: flex;
+  justify-content: space-between;
+}
+
+.timeline__controls .btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.timeline__rail {
+  padding: calc(var(--u) * 72) calc(var(--u) * 140) calc(var(--u) * 96);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.timeline__rail.is-dragging {
+  cursor: grabbing;
+}
+
+.timeline__track {
+  position: relative;
+  height: 0;
+}
+
+.timeline__bar {
+  position: absolute;
+  left: calc(var(--u) * -40);
+  right: calc(var(--u) * -40);
+  top: calc(var(--u) * -8);
+  height: calc(var(--u) * 16);
+  background: var(--wood);
+  border: var(--border) solid var(--ink);
+  box-shadow: 0 var(--shadow) 0 var(--wood-dark);
+}
+
+.node {
+  position: absolute;
+  left: var(--pos);
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  background: none;
+  border: 0;
+  transform: translateX(-50%);
+}
+
+.node__dot {
+  display: block;
+  width: calc(var(--u) * 32);
+  height: calc(var(--u) * 32);
+  margin-top: calc(var(--u) * -16);
+  background: var(--tan);
+  border: var(--border) solid var(--ink);
+  box-shadow: calc(var(--u) * 4) calc(var(--u) * 4) 0 var(--ink);
+  transition: transform 200ms var(--ease);
+}
+
+.node[aria-selected='true'] .node__dot {
+  background: var(--teal);
+  transform: scale(1.5);
+}
+
+.node:hover .node__dot {
+  background: var(--gold);
+}
+
+.node__label {
+  margin-top: calc(var(--u) * 24);
+  font-size: var(--text-s);
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.node[aria-selected='true'] .node__label {
+  color: var(--teal);
+}
+
+.timeline__marker {
+  position: absolute;
+  left: var(--pos);
+  top: calc(var(--u) * -64);
+  width: calc(var(--u) * 24);
+  height: calc(var(--u) * 24);
+  background: var(--red);
+  border: var(--border) solid var(--ink);
+  transform: translateX(-50%) rotate(45deg);
+  transition: left 360ms var(--ease);
+  pointer-events: none;
+}
+
+.exp-card__role {
+  font-weight: 700;
+  color: var(--teal);
+}
+
+.highlights {
+  padding-left: calc(var(--u) * 32);
+}
+
+.highlights li,
+.stages p {
+  margin-bottom: calc(var(--u) * 8);
+}
+
+.stages {
+  list-style: none;
+  margin: calc(var(--u) * 16) 0 0;
+  padding: 0 0 0 calc(var(--u) * 32);
+  border-left: var(--border) solid var(--wood);
+}
+
+.stages > li {
+  position: relative;
+  margin-bottom: calc(var(--u) * 16);
+}
+
+.stages > li::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--u) * -42);
+  top: calc(var(--u) * 8);
+  width: calc(var(--u) * 16);
+  height: calc(var(--u) * 16);
+  background: var(--teal);
+  border: calc(var(--u) * 2) solid var(--ink);
+}
+
+.stages__name {
+  margin: 0;
+  font-size: var(--text-m);
+  color: var(--ink);
+}
+
+@media (max-width: 767px) {
+  .timeline__rail {
+    padding: calc(var(--u) * 24) calc(var(--u) * 24) calc(var(--u) * 24) calc(var(--u) * 120);
+  }
+
+  .timeline__track {
+    height: calc(var(--u) * 480);
+  }
+
+  .timeline__bar {
+    left: calc(var(--u) * -8);
+    right: auto;
+    top: calc(var(--u) * -40);
+    bottom: calc(var(--u) * -40);
+    width: calc(var(--u) * 16);
+    height: auto;
+    box-shadow: var(--shadow) 0 0 var(--wood-dark);
+  }
+
+  .node {
+    left: 0;
+    top: var(--pos);
+    flex-direction: row;
+    gap: calc(var(--u) * 16);
+    transform: translate(0, -50%);
+  }
+
+  .node__dot {
+    margin: 0 0 0 calc(var(--u) * -16);
+  }
+
+  .node__label {
+    margin: 0;
+  }
+
+  .timeline__marker {
+    left: calc(var(--u) * -72);
+    top: var(--pos);
+    transform: translateY(-50%) rotate(45deg);
+    transition: top 360ms var(--ease);
+  }
+}
+
+/* While dragging, the marker keeps up with the pointer. */
+.timeline__rail.is-dragging .timeline__marker {
+  transition-duration: 60ms;
+}

@@ -1,0 +1,17 @@
+{
+  "_status": "CHECKED on 2026-12-23 against the final video at 1920x1080",
+  "_review": "Boxes are approximate (percentages of the 16:9 stage, origin top-left). Tune them with ?debug=hotspots. Rule: one hotspot per destination, placed on the object that names it. Keys starting with an underscore are notes and must not be rendered.",
+  "stage": { "aspect": "16:9", "navHeightPercent": 8.5 },
+  "hotspots": [
+    { "id": "about-sign", "label": "About me", "x": 7.9, "y": 28.4, "w": 13.0, "h": 5.5, "action": { "type": "tab", "id": "about" } },
+    { "id": "skills-chalkboard", "label": "Skills menu", "x": 31.4, "y": 27.7, "w": 8.1, "h": 20.7, "action": { "type": "tab", "id": "skills" } },
+    { "id": "experience-sign", "label": "Experience", "x": 41.4, "y": 30.6, "w": 8.4, "h": 4.0, "action": { "type": "tab", "id": "experience" } },
+    { "id": "certificates", "label": "Certifications", "x": 41.4, "y": 35.0, "w": 5.0, "h": 9.4, "action": { "type": "tab", "id": "certifications" } },
+    { "id": "projects-stand", "label": "Projects", "x": 30.4, "y": 66.4, "w": 10.3, "h": 21.5, "action": { "type": "tab", "id": "projects" } },
+    { "id": "postbox", "label": "Contact", "x": 23.4, "y": 56.6, "w": 5.5, "h": 29.9, "action": { "type": "tab", "id": "links", "section": "contact" } },
+    { "id": "open-book", "label": "Download CV", "x": 87.9, "y": 60.5, "w": 4.0, "h": 4.3, "action": { "type": "download-resume" } },
+    { "id": "record-player", "label": "Jazz on/off", "x": 65.4, "y": 46.2, "w": 6.0, "h": 9.8, "action": { "type": "audio-toggle" } },
+    { "id": "lamps", "label": "Lights", "x": 77.5, "y": 16.5, "w": 12.5, "h": 19.0, "action": { "type": "easter-egg", "id": "toggle-lights" } },
+    { "id": "cats", "label": "Feed the cats", "x": 61.2, "y": 76.2, "w": 15.8, "h": 12.4, "action": { "type": "easter-egg", "id": "feed-cats" } }
+  ]
+}

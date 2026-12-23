@@ -1,0 +1,20 @@
+html,
+body {
+  overflow: auto;
+  height: auto;
+}
+#stage {
+  display: none;
+}
+main {
+  position: static;
+  width: auto;
+  height: auto;
+  clip: auto;
+  margin: 0;
+  padding: 24px;
+  overflow: visible;
+  background: #f9e5c9;
+  color: #472817;
+  font-family: 'Courier New', monospace;
+}

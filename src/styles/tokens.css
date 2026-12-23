@@ -1,0 +1,53 @@
+/* VT323 has one weight; declaring 700 too stops the browser from smearing a fake bold. */
+@font-face {
+  font-family: 'VT323';
+  src: url('../fonts/vt323-400.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Silkscreen';
+  src: url('../fonts/silkscreen-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Silkscreen';
+  src: url('../fonts/silkscreen-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --cream: #f9e5c9;
+  --cream-light: #fcedd8;
+  --tan: #dcbd99;
+  --wood: #87583a;
+  --wood-light: #986947;
+  --wood-dark: #5a3927;
+  --ink: #472817;
+  --teal: #37585f;
+  --slate: #272a31;
+  --gold: #f8de94;
+  --red: #aa3c29;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --chalk-board: #2b3532;
+  --chalk: #e9efe9;
+
+  /* VT323 for reading, Silkscreen only for short display titles. */
+  --font: 'VT323', 'Courier New', monospace;
+  --font-display: 'Silkscreen', 'VT323', monospace;
+  /* One unit = stage width / 1920, so the stage is the largest 16:9 box in the viewport. */
+  /* min() of large lengths, divided last: Firefox snaps small intermediate lengths to 1/60 px. */
+  --u: calc(min(100vw * 1080, 100dvh * 1920) / 2073600);
+  --stage-w: calc(var(--u) * 1920);
+  --stage-h: calc(var(--u) * 1080);
+
+  --border: calc(var(--u) * 4);
+  --shadow: calc(var(--u) * 8);
+  --step: calc(var(--u) * 8);
+  --text-s: calc(var(--u) * 30);
+  --text-m: calc(var(--u) * 36);
+  --text-l: calc(var(--u) * 48);
+  --text-xl: calc(var(--u) * 56);
+}

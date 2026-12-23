@@ -1,0 +1,59 @@
+#hotspots {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.hotspot {
+  position: absolute;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.hotspot:hover,
+.hotspot:focus-visible {
+  outline: calc(var(--u) * 4) solid var(--gold);
+  box-shadow:
+    0 0 0 calc(var(--u) * 2) var(--ink),
+    inset 0 0 calc(var(--u) * 32) rgb(248 222 148 / 25%);
+}
+
+#tooltip {
+  position: absolute;
+  z-index: 20;
+  transform: translate(-50%, calc(-100% - var(--u) * 12));
+  padding: calc(var(--u) * 6) calc(var(--u) * 16);
+  background: var(--cream);
+  color: var(--wood-dark);
+  border: var(--border) solid var(--ink);
+  box-shadow: calc(var(--u) * 4) calc(var(--u) * 4) 0 var(--ink);
+  font-size: var(--text-s);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+#tooltip[hidden] {
+  display: none;
+}
+
+#hotspots.is-debug .hotspot {
+  outline: calc(var(--u) * 2) dashed #ff3b8d;
+  background: rgb(255 59 141 / 12%);
+}
+
+#hotspots.is-debug .hotspot::after {
+  content: attr(data-debug-id);
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0 calc(var(--u) * 4);
+  background: #ff3b8d;
+  color: #fff;
+  font-size: calc(var(--u) * 12);
+  line-height: 1.2;
+}

@@ -1,0 +1,406 @@
+{
+  "_status": "DRAFT",
+  "_review": "Source of truth: the latest resume (Dec 2026). Client and product names are never published, and neither is the phone number. Keys starting with an underscore are notes and must not be rendered.",
+  "site": {
+    "_review": "The public address. Changing it updates the canonical and Open Graph tags, sitemap, robots.txt and CNAME. Re-run npm run brand:assets for the social image.",
+    "url": "https://swarajjalkote.dev/"
+  },
+  "profile": {
+    "_review": "Title decided: Senior Software Engineer.",
+    "name": "Swaraj Jalkote",
+    "fullName": "Swaraj Jalkote",
+    "title": "Senior Software Engineer",
+    "company": "Thoughtworks",
+    "location": "Hyderabad, India",
+    "headline": "Senior Software Engineer · AI Architect",
+    "tagline": "Senior Software Engineer building resilient, event-driven backend systems on AWS, specialised in AI architecture and Evals.",
+    "yearsOfExperience": 7
+  },
+  "ui": {
+    "tabs": [
+      { "id": "about", "label": "About" },
+      { "id": "skills", "label": "Skills" },
+      { "id": "experience", "label": "Experience" },
+      { "id": "certifications", "label": "Certifications" },
+      { "id": "projects", "label": "Projects" },
+      { "id": "links", "label": "Links & Contact" }
+    ],
+    "labels": {
+      "present": "Present",
+      "close": "Close",
+      "mainNav": "Main",
+      "impact": "Impact",
+      "quickFacts": "Quick facts",
+      "languages": "Languages",
+      "education": "Education",
+      "findMeOnline": "Find me online",
+      "resume": "Resume",
+      "contact": "Contact",
+      "contactNote": "Drop a note in the postbox:",
+      "email": "Email",
+      "sendEmail": "Send an email",
+      "copyEmail": "Copy address",
+      "copied": "Copied!",
+      "copyFailed": "Could not copy. Select the address and copy it by hand.",
+      "links": "Links",
+      "selectedWork": "Selected work",
+      "personalProjects": "Personal projects",
+      "repository": "Repository",
+      "demo": "Demo",
+      "problem": "Problem",
+      "approach": "Approach",
+      "result": "Result",
+      "chalkboardTitle": "Today's menu",
+      "skills": "Skills",
+      "engagements": "Engagements",
+      "employers": "Employers",
+      "previousProject": "Previous project",
+      "nextProject": "Next project",
+      "projectPosition": "{{n}} of {{total}}",
+      "previousRole": "Previous role",
+      "nextRole": "Next role",
+      "certColumns": ["Badge", "Certification", "Issuer", "Issued", "Proof"],
+      "verify": "Verify",
+      "credentialId": "Credential ID",
+      "issued": "issued",
+      "expires": "expires",
+      "notProvided": "—",
+      "notFound": {
+        "title": "This table is empty",
+        "body": "The page you were looking for is not on the menu."
+      }
+    },
+    "audio": { "label": "Jazz BGM", "play": "Play", "pause": "Pause" },
+    "hint": "Click around the cafe",
+    "rotate": {
+      "title": "Turn your phone sideways",
+      "body": "The cafe is best enjoyed in landscape.",
+      "dismiss": "Continue anyway"
+    },
+    "loading": "Opening the cafe...",
+    "plate": { "cta": "Say hello", "plain": "Plain page" },
+    "privacy": "No cookies, no trackers, no analytics.",
+    "updated": "Last updated",
+    "plainBack": "Back to the cafe",
+    "credits": {
+      "_review": "PLACEHOLDER: confirm the jazz track and its attribution (see docs/ASSET_LICENSES.md).",
+      "music": "Music: Smooth Lovin by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0",
+      "musicUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "meow": ["Meow!", "Mrrp!", "Purr..."],
+    "projectsEmpty": {
+      "_review": "REVISIT: empty-state wording.",
+      "title": "Fresh batch baking",
+      "body": "Personal projects will land here as soon as they are open-sourced."
+    }
+  },
+  "about": {
+    "_review": "Kept short on purpose: one paragraph, four impact numbers, a few facts. Languages and education are shown as quick facts and listed in full in the CV.",
+    "paragraphs": [
+      "7 years building Python microservices and event-driven systems on AWS. Now designing AI-powered applications and LLM evaluations (Evals), backed by four Anthropic Claude certifications."
+    ],
+    "impact": [
+      {
+        "value": 90,
+        "prefix": "",
+        "suffix": "%+",
+        "label": "faster message processing with FIX to Protobuf microservices"
+      },
+      { "value": 75, "prefix": "", "suffix": "%", "label": "less processing time on high-volume file workloads" },
+      { "value": 95, "prefix": "60 → ", "suffix": "%", "label": "test coverage through TDD" },
+      { "value": 30, "prefix": "", "suffix": "+", "label": "internal APIs exposed as external reporting APIs" }
+    ],
+    "quickFacts": [
+      { "label": "Experience", "value": "7 years" },
+      { "label": "Based in", "value": "Hyderabad, India" }
+    ],
+    "languages": ["English", "Hindi", "Marathi"],
+    "education": [
+      {
+        "degree": "Bachelor of Engineering in Information Technology",
+        "school": "Prof. Ram Meghe Institute of Technology & Research, Amravati",
+        "years": "2016–2019",
+        "detail": "CGPA 8.82"
+      },
+      {
+        "degree": "Diploma in Information Technology",
+        "school": "Government Polytechnic, Washim",
+        "years": "2013–2016",
+        "detail": "Aggregate 74.24%"
+      }
+    ]
+  },
+  "skills": {
+    "_review": "The six groups and their items follow the resume exactly (tests/unit/resume.test.ts). The OpenAI API asterisk on the resume will be changed by the author later.",
+    "chalkboard": [
+      "Python",
+      "Amazon Web Services",
+      "PostgreSQL",
+      "Event-Driven Architecture",
+      "Infrastructure",
+      "FastAPI"
+    ],
+    "groups": [
+      {
+        "name": "Languages & Backend",
+        "items": ["Python", "SQL", "FastAPI", "Django (DRF)", "Flask", "Pydantic", "SQLAlchemy"]
+      },
+      {
+        "name": "AI & LLM Engineering",
+        "items": [
+          "Agentic Solution Architecture",
+          "Context Engineering",
+          "LLM Evals",
+          "Guardrails",
+          "GenAI Observability",
+          "Claude",
+          "Gemini",
+          "OpenAI API"
+        ]
+      },
+      {
+        "name": "APIs & Distributed Systems",
+        "items": [
+          "RESTful APIs",
+          "OpenAPI",
+          "Protocol Buffers (Protobuf)",
+          "Microservices",
+          "Apache Kafka",
+          "Redis",
+          "AWS EventBridge"
+        ]
+      },
+      {
+        "name": "Cloud (AWS)",
+        "items": ["Lambda", "ECS", "EKS", "Fargate", "EC2", "API Gateway", "S3"]
+      },
+      {
+        "name": "Databases & Data Engineering",
+        "items": [
+          "PostgreSQL",
+          "MySQL",
+          "AWS Aurora",
+          "DynamoDB",
+          "MongoDB",
+          "Snowflake",
+          "Redshift Spectrum",
+          "AWS Glue",
+          "AWS Athena",
+          "Apache Airflow",
+          "dbt"
+        ]
+      },
+      {
+        "name": "DevOps, Observability & Security",
+        "items": [
+          "Docker",
+          "Terraform",
+          "Serverless Framework",
+          "GitHub Actions",
+          "Jenkins",
+          "Datadog",
+          "Splunk",
+          "Prometheus",
+          "HashiCorp Vault",
+          "OAuth 2.0",
+          "pytest"
+        ]
+      }
+    ]
+  },
+  "experience": {
+    "_review": "Bullets follow the resume. Client and product names are intentionally omitted for the Thoughtworks work.",
+    "companies": [
+      {
+        "id": "tcs",
+        "company": "Tata Consultancy Services",
+        "shortName": "TCS",
+        "role": "Software Engineer",
+        "start": "2019-06",
+        "end": "2022-03",
+        "location": "Mumbai, India",
+        "domain": "Financial Services, Retail",
+        "highlights": [
+          "Engineered high-performance microservices and scalable web applications using Python, REST APIs, AWS and Flask, processing millions of records in seconds and reducing processing time by 75%.",
+          "Optimized microservices to handle CSV, XML, DAT and JSON files, automating manual processes and increasing efficiency by 80%.",
+          "Revamped existing components with multiprocessing, doubling system performance and reducing response times by 50%.",
+          "Developed middleware applications on AWS services such as Lambda, ECS Fargate, S3, SNS, CloudWatch and RDS, improving system integration and operational efficiency by 60%.",
+          "Implemented Test-Driven Development to raise code coverage from 60% to 95%, significantly reducing bugs and maintenance costs.",
+          "Designed and developed a backend microservice using Python, AWS Lambda, Flask, PostgreSQL and REST APIs, improving API request handling and delivery performance by 70% and enabling smooth frontend-backend communication."
+        ],
+        "skills": ["AWS", "Flask", "Postgres", "Python"]
+      },
+      {
+        "id": "deloitte",
+        "company": "Deloitte India (Offices of the US)",
+        "shortName": "Deloitte",
+        "role": "Software Engineer",
+        "start": "2022-03",
+        "end": "2023-08",
+        "location": "Bengaluru, India",
+        "domain": "Financial Services",
+        "highlights": [
+          "Streamlined the serialization of thousands of FIX Protocol messages into Protobuf objects using Python, AWS, Protocol Buffers and Apache Kafka, improving system performance by more than 90%, and engineered scalable microservices for different order types.",
+          "Led the migration of the legacy stock trading process to the cloud, reducing system downtime and improving overall efficiency.",
+          "Applied design patterns to refactor and modularize existing components, increasing code maintainability.",
+          "Developed a reusable Protobuf Python library covering order acknowledgment, execution and cancellation, improving code reusability across applications and reducing development time.",
+          "Ran multiple POCs to validate changes before integration, reducing deployment error rates by 60%.",
+          "Built a Dividends Tableau report from scratch, integrating Redshift Spectrum and complex SQL, reducing manual processing time from 15 days to 2 minutes."
+        ],
+        "skills": ["AWS", "Flask", "Postgres", "Python", "Kafka", "Protobuf"]
+      },
+      {
+        "id": "pluralsight",
+        "company": "Pluralsight",
+        "role": "Software Engineer 2",
+        "start": "2023-09",
+        "end": "2025-07",
+        "location": "Bengaluru, India",
+        "domain": "Education, Software and Internet",
+        "highlights": [
+          "Led the development of APIs for admin audit logs and customer access to custom and aggregated data reports, creating new revenue streams by exposing over 30 internal APIs, including Code, DORA and Ticket metrics.",
+          "Architected backend systems, including single-tenant organization registration and dual API endpoints for raw and aggregated data, for seamless onboarding and flexible data reporting.",
+          "Maintained over 98% code coverage through unit and load testing, keeping the system reliable and performant.",
+          "Standardized API documentation with Swagger across the team and APIs, while mentoring teammates and contributing to scalable, maintainable architecture design.",
+          "Designed and implemented a scalable reconciliation process to track customer Deployment and Commit SHAs accurately and efficiently.",
+          "Engineered a data pipeline on Materialize, Postgres and dbt to transform complex datasets and deliver real-time insights through Kafka topics."
+        ],
+        "skills": ["AWS", "Django", "Python", "Kafka", "dbt", "PostgreSQL", "Materialize", "Swagger"]
+      },
+      {
+        "id": "thoughtworks",
+        "company": "Thoughtworks",
+        "role": "Senior Software Engineer",
+        "start": "2025-08",
+        "end": null,
+        "location": "Hyderabad, India",
+        "domain": "Technology, Software and Infrastructure",
+        "highlights": [],
+        "skills": ["Python", "SQLAlchemy", "MySQL", "AWS", "Kafka", "EventBridge", "TDD"],
+        "stages": [
+          {
+            "name": "Client A: a CloudOps company",
+            "start": "2025-08",
+            "end": "2026-12",
+            "summary": "A CloudOps platform that gives enterprise IT teams and managed service providers one place to operate, secure, optimize and bill their AWS and multicloud environments, using governed automation and AI.",
+            "highlights": [
+              "Scaled and evolved a cloud billing platform into a policy-driven billing management system using Python, SQLAlchemy, MySQL and AWS, architecting backend services for AWS pricing plans and rules with CRUD APIs, discovery pipelines, and asynchronous batch rule deployment with execution tracking and automated retries.",
+              "Implemented complex pricing validations across global, billing-entity, service and SKU scopes, while delivering zero-to-one billing transfer, pricing plans, custom line items, EventBridge-based event discovery and cost summary APIs, and extending the Redshift CUR pipeline with 18 reporting attributes and 6 AWS security posture metrics.",
+              "Resolved a critical workload-execution bottleneck involving 33,000+ uncontrolled Lambda/ECS invocations and ~90% database CPU utilization by designing a queue-driven execution-control architecture with concurrency throttling, customer-level workload fairness, automated retries and failure recovery.",
+              "Architected application execution flows, event-driven microservices, foundational backend services and data models on AWS, establishing clean API design, strict TDD, unit and integration testing, and AI-assisted development workflows for scalable multi-tenant workloads."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "projects": {
+    "_review": "PLACEHOLDER: caseStudies are drafted from the CV, so please review the wording. There are no personal projects yet, and an AI or Evals project or write-up would back up the AI positioning. Add personal, open-source entries in the shape below and they appear automatically.",
+    "_entryShape": {
+      "id": "",
+      "year": 2026,
+      "name": "",
+      "summary": "",
+      "stack": [],
+      "repoUrl": "",
+      "demoUrl": null
+    },
+    "caseStudies": [
+      {
+        "id": "execution-control",
+        "year": 2026,
+        "title": "Taming a workload-execution bottleneck",
+        "context": "Thoughtworks · Client A, a CloudOps company · 2026",
+        "problem": "33,000+ uncontrolled Lambda and ECS invocations pushed database CPU to about 90%.",
+        "approach": "A queue-driven execution-control architecture with concurrency throttling, customer-level fairness, automated retries and failure recovery.",
+        "result": "Burst traffic runs predictably, and no single customer can starve the others.",
+        "stack": ["Python", "SQLAlchemy", "MySQL", "AWS Lambda", "ECS", "TDD"]
+      },
+      {
+        "id": "external-reporting-apis",
+        "year": 2025,
+        "title": "Internal metrics as an external API product",
+        "context": "Pluralsight · Reporting APIs · 2023-2025",
+        "problem": "Customers wanted their engineering metrics (Code, DORA and Ticket) outside the product.",
+        "approach": "External-facing APIs for audit logs and custom or aggregated reporting over 30+ internal APIs, single-tenant organization registration, raw and aggregated endpoints, a reconciliation process for deployment and commit SHAs, and real-time pipelines on Materialize, PostgreSQL, dbt and Kafka.",
+        "result": "Opened new revenue streams, with 98%+ code coverage and standardized Swagger documentation.",
+        "stack": ["Django", "Python", "Kafka", "dbt", "PostgreSQL", "Materialize"]
+      },
+      {
+        "id": "fix-protobuf",
+        "year": 2023,
+        "title": "From FIX messages to Protobuf at speed",
+        "context": "Deloitte · Stock trading platform migration to AWS · 2022-2023",
+        "problem": "A legacy trading platform moving to AWS needed fast, reliable serialization of FIX messages.",
+        "approach": "Python and Apache Kafka microservices that serialize FIX messages into Protobuf, plus a reusable Protobuf library for acknowledgment, execution and cancellation order types.",
+        "result": "Performance improved by more than 90%, and proof-of-concept work cut deployment errors by 60%.",
+        "stack": ["Python", "Kafka", "Protobuf", "AWS", "Flask"]
+      }
+    ],
+    "items": []
+  },
+  "certifications": {
+    "_review": "Badge images come from Credly via npm run fetch:badges (run by hand, commit the result).",
+    "items": [
+      {
+        "id": "claude-architect-professional",
+        "name": "Claude Certified Architect - Professional",
+        "issuer": "Anthropic",
+        "issued": "2026-11-01",
+        "expires": "2027-11-01",
+        "credlyBadgeId": "72eb2222-7a7a-454e-b452-db126226dbba",
+        "verifyUrl": "https://www.credly.com/badges/72eb2222-7a7a-454e-b452-db126226dbba/public_url"
+      },
+      {
+        "id": "claude-developer-professional",
+        "name": "Claude Certified Developer - Professional",
+        "issuer": "Anthropic",
+        "issued": "2026-12-19",
+        "expires": "2027-12-19",
+        "credlyBadgeId": "a7c182c7-5116-493c-8496-83e324687651",
+        "verifyUrl": "https://www.credly.com/badges/a7c182c7-5116-493c-8496-83e324687651/public_url"
+      },
+      {
+        "id": "claude-architect-foundations",
+        "name": "Claude Certified Architect - Foundations",
+        "issuer": "Anthropic",
+        "issued": "2026-11-14",
+        "expires": "2027-11-14",
+        "credlyBadgeId": "efbdc4cc-0848-4195-9734-9c7f421eb9e9",
+        "verifyUrl": "https://www.credly.com/badges/efbdc4cc-0848-4195-9734-9c7f421eb9e9/public_url"
+      },
+      {
+        "id": "claude-developer-foundations",
+        "name": "Claude Certified Developer - Foundations",
+        "issuer": "Anthropic",
+        "issued": "2026-11-15",
+        "expires": "2027-11-15",
+        "credlyBadgeId": "02e929d5-ba95-48b6-b0f1-f831e6c4c613",
+        "verifyUrl": "https://www.credly.com/badges/02e929d5-ba95-48b6-b0f1-f831e6c4c613/public_url"
+      },
+      {
+        "id": "aws-cloud-practitioner",
+        "name": "AWS Certified Cloud Practitioner",
+        "issuer": "Amazon Web Services",
+        "issued": "2025-07-31",
+        "expires": null,
+        "credlyBadgeId": "0e00c231-66b3-40c4-a9c8-8b0a19faa9dd",
+        "verifyUrl": "https://www.credly.com/badges/0e00c231-66b3-40c4-a9c8-8b0a19faa9dd/public_url"
+      }
+    ]
+  },
+  "links": {
+    "_review": "REVISIT: confirm each URL and which ones to show.",
+    "items": [
+      { "id": "github", "label": "GitHub", "url": "https://github.com/SwarajJalkote" },
+      { "id": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/swaraj-jalkote/" },
+      {
+        "id": "credly",
+        "label": "Credly",
+        "url": "https://www.credly.com/users/swaraj-jalkote.8e293837/badges/credly"
+      },
+      { "id": "email", "label": "Email", "url": "mailto:swarajjalkote98@gmail.com" }
+    ],
+    "resume": { "label": "Download CV", "file": "assets/Swaraj_Jalkote_CV_2026-12-22.pdf" }
+  }
+}

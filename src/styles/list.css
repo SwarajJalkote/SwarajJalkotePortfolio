@@ -1,0 +1,116 @@
+/* List mode: keep the query in sync with LIST_QUERY in src/lib/mode.ts */
+@media (max-width: 767px), (orientation: portrait) {
+  :root {
+    --u: min(100vw / 480, 1px);
+  }
+
+  html,
+  body {
+    height: auto;
+    overflow: auto;
+  }
+
+  #stage {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    transform: none;
+    overflow: visible;
+  }
+
+  #stage > #poster {
+    position: static;
+    height: auto;
+    /* Crop the nav that is baked into the poster (top 8.5%), the real nav sits below. */
+    aspect-ratio: 1920 / 988;
+    object-position: bottom;
+  }
+
+  #cafe-video,
+  #hotspots,
+  #hint,
+  #loading,
+  .feed {
+    display: none;
+  }
+
+  #nav {
+    position: sticky;
+    top: 0;
+    height: auto !important;
+    justify-content: flex-start;
+    padding: calc(var(--u) * 16) calc(var(--u) * 16) calc(var(--u) * 24);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+  }
+
+  .nav__tabs {
+    flex: none;
+    margin-left: 0;
+  }
+
+  .nav__audio {
+    flex: none;
+  }
+
+  #panel-layer {
+    position: static;
+  }
+
+  .panel-dim,
+  .panel__close {
+    display: none;
+  }
+
+  .panel {
+    position: static;
+    display: block;
+    margin: calc(var(--u) * 16);
+    animation: none;
+  }
+
+  .panel__body {
+    overflow: visible;
+    padding: calc(var(--u) * 20);
+  }
+
+  .chalkboard ul {
+    grid-template-columns: repeat(2, 1fr);
+    font-size: var(--text-s);
+  }
+
+  .cert-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .cert-table,
+  .cert-table tbody,
+  .cert-table tr,
+  .cert-table th,
+  .cert-table td {
+    display: block;
+  }
+
+  .cert-table tr {
+    padding: calc(var(--u) * 12) 0;
+    border-bottom: var(--border) solid var(--ink);
+  }
+
+  .cert-table th,
+  .cert-table td {
+    border-bottom: 0;
+    padding: calc(var(--u) * 6) calc(var(--u) * 20);
+  }
+
+  .cert-table td[data-label]:not(:first-child)::before {
+    content: attr(data-label) ': ';
+    color: var(--wood);
+  }
+}
