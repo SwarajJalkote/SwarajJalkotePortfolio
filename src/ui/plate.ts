@@ -22,7 +22,7 @@ export function mountPlate(
       'div',
       { class: 'plate__actions' },
       cta,
-      h('a', { class: 'plate__plain', href: '/plain.html' }, ui.plate.plain),
+      h('a', { class: 'plate__plain', href: `${import.meta.env.BASE_URL}plain.html` }, ui.plate.plain),
     ),
   );
   layer.append(plate);

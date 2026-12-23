@@ -70,12 +70,6 @@ test.describe('404 page', () => {
 });
 
 test.describe('discoverability files', () => {
-  test('CNAME names the custom domain, so Pages serves it', async ({ request }) => {
-    const res = await request.get('/CNAME');
-    expect(res.ok()).toBe(true);
-    expect((await res.text()).trim()).toBe(new URL(SITE).hostname);
-  });
-
   test('sitemap lists the site and robots.txt points to it', async ({ request }) => {
     const sitemap = await (await request.get('/sitemap.xml')).text();
     expect(sitemap).toContain(`<loc>${SITE}</loc>`);

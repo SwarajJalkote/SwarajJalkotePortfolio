@@ -35,6 +35,10 @@ jobs:
       - run: npm run test:e2e
         env:
           CLIENT_DENYLIST: ${{ secrets.CLIENT_DENYLIST }}
+      # The e2e run rebuilds dist at "/", so rebuild for the project-page sub-path just before publishing.
+      - run: npm run build
+        env:
+          SITE_BASE: /${{ github.event.repository.name }}/
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: dist

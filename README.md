@@ -1,6 +1,6 @@
 # Swaraj Jalkote
 
-**Senior Software Engineer** · backend, cloud and AI systems · [swarajjalkote.dev](https://swarajjalkote.dev)
+**Senior Software Engineer** · backend, cloud and AI systems · [swarajjalkote.github.io/SwarajJalkotePortfolio](https://swarajjalkote.github.io/SwarajJalkotePortfolio/)
 
 My portfolio is a single-screen, pixel-art Japanese cafe. Click the objects to explore: the chalkboard for skills, the
 postbox for contact, the open book for my CV. The cafe turns to night after 19:00 by your own clock.
@@ -9,7 +9,7 @@ postbox for contact, the open book for my CV. The cafe turns to night after 19:0
 
 - **About, Skills, Experience, Certifications, Projects and Contact**, each one click away, with Credly badges you can verify.
 - **Works for everyone:** a scrolling list layout on phones, keyboard shortcuts (`1` to `6`, `Esc`), screen-reader
-  friendly HTML, reduced-motion support, and a fast printable [plain page](https://swarajjalkote.dev/plain.html).
+  friendly HTML, reduced-motion support, and a fast printable [plain page](https://swarajjalkote.github.io/SwarajJalkotePortfolio/plain.html).
 - **Private by design:** no cookies, no trackers, no analytics, no third-party requests, and a strict
   Content-Security-Policy.
 

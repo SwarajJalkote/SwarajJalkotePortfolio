@@ -2,8 +2,8 @@
   "_status": "DRAFT",
   "_review": "Source of truth: the latest resume (Dec 2026). Client and product names are never published, and neither is the phone number. Keys starting with an underscore are notes and must not be rendered.",
   "site": {
-    "_review": "The public address. Changing it updates the canonical and Open Graph tags, sitemap, robots.txt and CNAME. Re-run npm run brand:assets for the social image.",
-    "url": "https://swarajjalkote.dev/"
+    "_review": "The public address. Changing it updates the canonical and Open Graph tags, sitemap and robots.txt. Re-run npm run brand:assets for the social image.",
+    "url": "https://swarajjalkote.github.io/"
   },
   "profile": {
     "_review": "Title decided: Senior Software Engineer.",

@@ -5,8 +5,8 @@ import { content } from '../../src/content';
 
 describe('site address', () => {
   it('is one https origin with a trailing slash, in content.json', () => {
-    expect(content.site.url).toBe('https://swarajjalkote.dev/');
-    expect(siteHost(content.site.url)).toBe('swarajjalkote.dev');
+    expect(content.site.url).toBe('https://swarajjalkote.github.io/');
+    expect(siteHost(content.site.url)).toBe('swarajjalkote.github.io');
   });
 
   it('rejects anything that is not a plain https origin', () => {
@@ -23,9 +23,9 @@ describe('site address', () => {
   });
 
   it('writes the sitemap and robots.txt from that one address', () => {
-    expect(renderSitemap(content.site.url)).toContain('<loc>https://swarajjalkote.dev/</loc>');
+    expect(renderSitemap(content.site.url)).toContain('<loc>https://swarajjalkote.github.io/</loc>');
     expect(renderRobots(content.site.url)).toContain(
-      'Sitemap: https://swarajjalkote.dev/sitemap.xml',
+      'Sitemap: https://swarajjalkote.github.io/sitemap.xml',
     );
     expect(renderRobots(content.site.url)).toMatch(/User-agent: \*\s+Allow: \//);
   });
@@ -37,7 +37,7 @@ describe('site address', () => {
       '2026-12-23',
     );
     expect(html).toBe(
-      '<link href="https://swarajjalkote.dev/"><meta content="https://swarajjalkote.dev/og-image.png">',
+      '<link href="https://swarajjalkote.github.io/"><meta content="https://swarajjalkote.github.io/og-image.png">',
     );
   });
 });
