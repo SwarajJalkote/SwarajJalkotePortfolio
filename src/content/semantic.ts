@@ -57,20 +57,23 @@ ${
     )
     .join('')}</section>`;
 
-  const projectsHtml = `<section><h2>${e(tab('projects'))}</h2><h3>${e(L.selectedWork)}</h3>${ul(
+  const projectsHtml = `<section><h2>${e(tab('projects'))}</h2><h3>${e(L.personalProjects)}</h3>${
+    projects.items.length
+      ? ul(
+          newestFirst(projects.items).map(
+            (p) =>
+              `${ext(p.name, p.repoUrl)}: ${e(p.summary)} (${e(p.stack.join(', '))})${
+                p.demoUrl ? ` — ${ext(L.demo, p.demoUrl)}` : ''
+              }`,
+          ),
+        )
+      : `<p>${e(c.ui.projectsEmpty.title)}. ${e(c.ui.projectsEmpty.body)}</p>`
+  }<h3>${e(L.selectedWork)}</h3>${ul(
     newestFirst(projects.caseStudies).map(
       (cs) =>
         `<strong>${e(cs.title)}</strong> (${e(cs.context)}). ${e(L.problem)}: ${e(cs.problem)} ${e(L.approach)}: ${e(cs.approach)} ${e(L.result)}: ${e(cs.result)}`,
     ),
-  )}<h3>${e(L.personalProjects)}</h3>${
-    projects.items.length
-      ? ul(
-          newestFirst(projects.items).map(
-            (p) => `${ext(p.name, p.repoUrl)}: ${e(p.summary)} (${e(p.stack.join(', '))})`,
-          ),
-        )
-      : `<p>${e(c.ui.projectsEmpty.title)}. ${e(c.ui.projectsEmpty.body)}</p>`
-  }</section>`;
+  )}</section>`;
 
   const certsHtml = `<section><h2>${e(tab('certifications'))}</h2>${ul(
     certifications.items.map((x) => {

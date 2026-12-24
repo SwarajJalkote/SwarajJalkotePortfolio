@@ -295,7 +295,7 @@
     ]
   },
   "projects": {
-    "_review": "PLACEHOLDER: caseStudies are drafted from the CV, so please review the wording. There are no personal projects yet, and an AI or Evals project or write-up would back up the AI positioning. Add personal, open-source entries in the shape below and they appear automatically.",
+    "_review": "PLACEHOLDER: caseStudies are drafted from the CV, so please review the wording. Add personal, open-source entries in the shape below and they appear automatically.",
     "_entryShape": {
       "id": "",
       "year": 2026,
@@ -337,7 +337,17 @@
         "stack": ["Python", "Kafka", "Protobuf", "AWS", "Flask"]
       }
     ],
-    "items": []
+    "items": [
+      {
+        "id": "wordsmith",
+        "year": 2026,
+        "name": "Wordsmith",
+        "summary": "Open-source, 100% local writing assistant that checks spelling, grammar, repetition and clarity in milliseconds across five languages, with optional local AI rewrites via Ollama and automatic privacy guards for password fields and terminals.",
+        "stack": ["Rust", "Swift", "WebAssembly", "LSP", "Ollama", "Docker"],
+        "repoUrl": "https://github.com/SwarajJalkote/Wordsmith",
+        "demoUrl": "https://swarajjalkote.github.io/Wordsmith/"
+      }
+    ]
   },
   "certifications": {
     "_review": "Badge images come from Credly via npm run fetch:badges (run by hand, commit the result).",

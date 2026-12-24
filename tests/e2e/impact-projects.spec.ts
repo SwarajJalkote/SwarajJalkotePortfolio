@@ -33,17 +33,45 @@ test.describe('reduced motion', () => {
   });
 });
 
-test('Projects shows selected work newest first as a carousel, then the personal-projects note', async ({
+test('Projects shows personal projects first, then selected work newest first as a carousel', async ({
   page,
 }) => {
   await page.goto('/#projects');
   const dialog = page.getByRole('dialog');
+
+  const sectionIds = await dialog
+    .locator('.tab--projects > section')
+    .evaluateAll((els) => els.map((el) => el.id));
+  expect(sectionIds).toEqual(['personal-projects', 'selected-work']);
+
+  const personal = dialog.locator('#personal-projects');
+  const items = content.projects.items as {
+    name: string;
+    summary: string;
+    repoUrl: string;
+    demoUrl: string | null;
+  }[];
+  expect(items.length).toBeGreaterThan(0);
+  await expect(personal.getByRole('heading', { name: items[0].name })).toBeVisible();
+  await expect(personal).toContainText(items[0].summary);
+  await expect(personal.getByRole('link', { name: content.ui.labels.repository })).toHaveAttribute(
+    'href',
+    items[0].repoUrl,
+  );
+  if (items[0].demoUrl) {
+    await expect(personal.getByRole('link', { name: content.ui.labels.demo })).toHaveAttribute(
+      'href',
+      items[0].demoUrl,
+    );
+  }
+
+  const work = dialog.locator('#selected-work');
   const cases = [
     ...(content.projects.caseStudies as { title: string; year: number; problem: string }[]),
   ].sort((a, b) => b.year - a.year);
-  const slides = dialog.locator('.case');
-  const next = dialog.getByRole('button', { name: content.ui.labels.nextProject });
-  const prev = dialog.getByRole('button', { name: content.ui.labels.previousProject });
+  const slides = work.locator('.case');
+  const next = work.getByRole('button', { name: content.ui.labels.nextProject });
+  const prev = work.getByRole('button', { name: content.ui.labels.previousProject });
   await expect(slides).toHaveCount(cases.length);
   await expect(prev).toBeDisabled();
 
@@ -51,25 +79,24 @@ test('Projects shows selected work newest first as a carousel, then the personal
     await expect(slides.nth(i).getByRole('heading', { name: c.title })).toBeVisible();
     await expect(slides.nth(i)).toContainText(c.problem);
     // Only the current slide can be reached; the others are inert.
-    await expect(dialog.locator('.carousel__slide:not([inert]) .case')).toHaveCount(1);
-    await expect(dialog.locator('.carousel__slide:not([inert])').first()).toContainText(c.title);
+    await expect(work.locator('.carousel__slide:not([inert]) .case')).toHaveCount(1);
+    await expect(work.locator('.carousel__slide:not([inert])').first()).toContainText(c.title);
     if (i < cases.length - 1) await next.click();
   }
   await expect(next).toBeDisabled();
   await prev.click();
-  await expect(dialog.locator('.carousel__slide:not([inert])').first()).toContainText(
+  await expect(work.locator('.carousel__slide:not([inert])').first()).toContainText(
     cases[cases.length - 2].title,
   );
-  await expect(dialog.getByText(content.ui.projectsEmpty.title)).toBeVisible();
 });
 
 test('the carousel also moves with the arrow keys', async ({ page }) => {
   await page.goto('/#projects');
-  const dialog = page.getByRole('dialog');
-  await dialog.getByRole('button', { name: content.ui.labels.nextProject }).focus();
+  const work = page.getByRole('dialog').locator('#selected-work');
+  await work.getByRole('button', { name: content.ui.labels.nextProject }).focus();
   await page.keyboard.press('ArrowRight');
   const second = [...(content.projects.caseStudies as { title: string; year: number }[])].sort(
     (a, b) => b.year - a.year,
   )[1];
-  await expect(dialog.locator('.carousel__slide:not([inert])').first()).toContainText(second.title);
+  await expect(work.locator('.carousel__slide:not([inert])').first()).toContainText(second.title);
 });
