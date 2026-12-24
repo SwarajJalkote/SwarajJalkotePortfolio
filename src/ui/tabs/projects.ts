@@ -69,6 +69,7 @@ export function renderProjects({ projects, ui }: Content): HTMLElement {
   return h(
     'div',
     { class: 'tab tab--projects' },
+    section('personal-projects', ui.labels.personalProjects, personal),
     section(
       'selected-work',
       ui.labels.selectedWork,
@@ -78,6 +79,5 @@ export function renderProjects({ projects, ui }: Content): HTMLElement {
         ui.labels,
       ),
     ),
-    section('personal-projects', ui.labels.personalProjects, personal),
   );
 }

@@ -146,7 +146,7 @@ test('tab content: about, skills, projects and links', async ({ page }) => {
   await expect(dialog(page).locator('table.cert-table')).toBeVisible();
 
   await page.goto('/#projects');
-  await expect(dialog(page).getByText(content.ui.projectsEmpty.title)).toBeVisible();
+  await expect(dialog(page).getByText(content.projects.items[0].name)).toBeVisible();
 
   await page.goto('/#links');
   for (const l of (content.links.items as { id: string; label: string }[]).filter(

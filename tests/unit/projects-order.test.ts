@@ -24,7 +24,21 @@ describe('newestFirst', () => {
   });
 });
 
-describe('selected work order', () => {
+describe('projects section order', () => {
+  it('lists personal projects before selected work in the page text', () => {
+    const html = renderSemantic(content);
+    const personalPos = html.indexOf(`<h3>${content.ui.labels.personalProjects}</h3>`);
+    const workPos = html.indexOf(`<h3>${content.ui.labels.selectedWork}</h3>`);
+    expect(personalPos).toBeGreaterThan(0);
+    expect(workPos).toBeGreaterThan(personalPos);
+  });
+
+  it('includes Wordsmith under personal projects', () => {
+    const html = renderSemantic(content);
+    expect(html).toContain('https://github.com/SwarajJalkote/Wordsmith');
+    expect(html).toContain('https://swarajjalkote.github.io/Wordsmith/');
+  });
+
   it('lists the case studies newest first in the page text too', () => {
     const html = renderSemantic(content);
     const positions = newestFirst(content.projects.caseStudies).map((c) => html.indexOf(c.title));
