@@ -24,6 +24,9 @@ describe('site address', () => {
 
   it('writes the sitemap and robots.txt from that one address', () => {
     expect(renderSitemap(content.site.url)).toContain('<loc>https://swarajjalkote.github.io/</loc>');
+    expect(renderSitemap(content.site.url, '2026-12-26')).toContain(
+      '<lastmod>2026-12-26</lastmod>',
+    );
     expect(renderRobots(content.site.url)).toContain(
       'Sitemap: https://swarajjalkote.github.io/sitemap.xml',
     );
