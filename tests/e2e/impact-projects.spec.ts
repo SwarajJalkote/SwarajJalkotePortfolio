@@ -45,25 +45,43 @@ test('Projects shows personal projects first, then selected work newest first as
   expect(sectionIds).toEqual(['personal-projects', 'selected-work']);
 
   const personal = dialog.locator('#personal-projects');
-  const items = content.projects.items as {
-    name: string;
-    summary: string;
-    repoUrl: string;
-    demoUrl: string | null;
-  }[];
+  const items = [
+    ...(content.projects.items as {
+      name: string;
+      year: number;
+      summary: string;
+      repoUrl: string;
+      demoUrl: string | null;
+    }[]),
+  ].sort((a, b) => b.year - a.year);
   expect(items.length).toBeGreaterThan(0);
-  await expect(personal.getByRole('heading', { name: items[0].name })).toBeVisible();
-  await expect(personal).toContainText(items[0].summary);
-  await expect(personal.getByRole('link', { name: content.ui.labels.repository })).toHaveAttribute(
-    'href',
-    items[0].repoUrl,
-  );
-  if (items[0].demoUrl) {
-    await expect(personal.getByRole('link', { name: content.ui.labels.demo })).toHaveAttribute(
+  const personalSlides = personal.locator('.carousel__slide');
+  const personalNext = personal.getByRole('button', { name: content.ui.labels.nextProject });
+  const personalPrev = personal.getByRole('button', { name: content.ui.labels.previousProject });
+  await expect(personalSlides).toHaveCount(items.length);
+  if (items.length > 1) await expect(personalPrev).toBeDisabled();
+
+  for (const [i, p] of items.entries()) {
+    const slide = personalSlides.nth(i);
+    await expect(slide.getByRole('heading', { name: p.name })).toBeVisible();
+    await expect(slide).toContainText(p.summary);
+    await expect(slide.getByRole('link', { name: content.ui.labels.repository })).toHaveAttribute(
       'href',
-      items[0].demoUrl,
+      p.repoUrl,
     );
+    if (p.demoUrl) {
+      await expect(slide.getByRole('link', { name: content.ui.labels.demo })).toHaveAttribute(
+        'href',
+        p.demoUrl,
+      );
+    } else {
+      await expect(slide.getByRole('link', { name: content.ui.labels.demo })).toHaveCount(0);
+    }
+    await expect(personal.locator('.carousel__slide:not([inert])')).toHaveCount(1);
+    await expect(personal.locator('.carousel__slide:not([inert])').first()).toContainText(p.name);
+    if (i < items.length - 1) await personalNext.click();
   }
+  if (items.length > 1) await expect(personalNext).toBeDisabled();
 
   const work = dialog.locator('#selected-work');
   const cases = [

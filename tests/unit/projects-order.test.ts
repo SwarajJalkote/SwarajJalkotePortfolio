@@ -33,9 +33,12 @@ describe('projects section order', () => {
     expect(workPos).toBeGreaterThan(personalPos);
   });
 
-  it('includes Wordsmith under personal projects', () => {
+  it('includes TrackMyParcel and Wordsmith under personal projects, newest first', () => {
     const html = renderSemantic(content);
-    expect(html).toContain('https://github.com/SwarajJalkote/Wordsmith');
+    const tmpPos = html.indexOf('https://github.com/SwarajJalkote/TrackMyParcel');
+    const wsPos = html.indexOf('https://github.com/SwarajJalkote/Wordsmith');
+    expect(tmpPos).toBeGreaterThan(0);
+    expect(wsPos).toBeGreaterThan(tmpPos);
     expect(html).toContain('https://swarajjalkote.github.io/Wordsmith/');
   });
 
