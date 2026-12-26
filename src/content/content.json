@@ -339,6 +339,15 @@
     ],
     "items": [
       {
+        "id": "trackmyparcel",
+        "year": 2026,
+        "name": "TrackMyParcel",
+        "summary": "Open-source, local-first Android parcel tracker (Android 14+) with no account, telemetry or backend required. Supports 13 couriers, live public tracking with optional encrypted BYOK API keys, offline ETA windows, route progress timelines, notifications and JSON backup.",
+        "stack": ["Kotlin", "Jetpack Compose", "Material 3", "SQLDelight", "Ktor", "WorkManager"],
+        "repoUrl": "https://github.com/SwarajJalkote/TrackMyParcel",
+        "demoUrl": null
+      },
+      {
         "id": "wordsmith",
         "year": 2026,
         "name": "Wordsmith",
