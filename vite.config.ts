@@ -24,53 +24,6 @@ const CSP = [
   "form-action 'self'",
 ].join('; ');
 
-/** Builds schema.org JSON-LD (Person, WebSite, and open-source projects) from content.json. */
-function renderJsonLd(content: Content): string {
-  const { profile, skills, certifications, projects, links, site } = content;
-  const sameAs = links.items
-    .filter((l) => l.url.startsWith('https://'))
-    .map((l) => l.url);
-  const data = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'WebSite',
-        name: profile.name,
-        url: site.url,
-        description: profile.tagline,
-      },
-      {
-        '@type': 'Person',
-        name: profile.fullName,
-        jobTitle: profile.title,
-        worksFor: { '@type': 'Organization', name: profile.company },
-        homeLocation: { '@type': 'Place', name: profile.location },
-        url: site.url,
-        description: profile.tagline,
-        sameAs,
-        knowsAbout: skills.groups.flatMap((g) => g.items),
-        hasCredential: certifications.items.map((c) => ({
-          '@type': 'EducationalOccupationalCredential',
-          name: c.name,
-          credentialCategory: 'certification',
-          recognizedBy: { '@type': 'Organization', name: c.issuer },
-          ...(c.verifyUrl ? { url: c.verifyUrl } : {}),
-        })),
-      },
-      ...projects.items.map((p) => ({
-        '@type': 'SoftwareSourceCode',
-        name: p.name,
-        description: p.summary,
-        codeRepository: p.repoUrl,
-        ...(p.demoUrl ? { url: p.demoUrl } : {}),
-        author: { '@type': 'Person', name: profile.fullName },
-        programmingLanguage: p.stack,
-      })),
-    ],
-  };
-  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
-}
-
 /** Writes the semantic, no-JS version of the content and the shared tokens into every HTML page. */
 function semanticContent(): Plugin {
   return {
@@ -80,14 +33,11 @@ function semanticContent(): Plugin {
       const content = stripNotes(raw) as Content;
       const siteUrl = new URL(base, content.site.url).href;
       const siteContent = { ...content, site: { ...content.site, url: siteUrl } };
-      let page = fillTokens(
+      const page = fillTokens(
         html.replace('<!--SEMANTIC_CONTENT-->', renderSemantic(siteContent)),
         siteContent,
         buildDate,
       );
-      if (ctx.filename.endsWith('index.html')) {
-        page = page.replace('</head>', `    ${renderJsonLd(siteContent)}\n  </head>`);
-      }
       // The dev server injects inline styles for hot reload, so the policy is only applied to the built pages.
       return ctx.server
         ? page
