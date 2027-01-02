@@ -26,7 +26,10 @@ import { createNight } from './stage/night';
 import { mountVideo } from './stage/stage';
 import { mountHotspots } from './stage/hotspots';
 import { LIST_QUERY, isListMode, prefersReducedMotion } from './lib/mode';
+import { mountJsonLd } from './lib/jsonld';
 import jazzUrl from './media/jazz.mp3';
+
+mountJsonLd(content);
 
 const stage = document.querySelector<HTMLElement>('#stage')!;
 const debug = new URLSearchParams(location.search).get('debug') === 'hotspots';
