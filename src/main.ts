@@ -28,6 +28,7 @@ import { mountHotspots } from './stage/hotspots';
 import { LIST_QUERY, isListMode, prefersReducedMotion } from './lib/mode';
 import { mountJsonLd } from './lib/jsonld';
 import jazzUrl from './media/jazz.mp3';
+import './structured-data';
 
 mountJsonLd(content);
 
