@@ -27,6 +27,7 @@ import { mountVideo } from './stage/stage';
 import { mountHotspots } from './stage/hotspots';
 import { LIST_QUERY, isListMode, prefersReducedMotion } from './lib/mode';
 import jazzUrl from './media/jazz.mp3';
+import './structured-data';
 
 const stage = document.querySelector<HTMLElement>('#stage')!;
 const debug = new URLSearchParams(location.search).get('debug') === 'hotspots';
